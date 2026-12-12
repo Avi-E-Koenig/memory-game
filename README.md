@@ -62,7 +62,7 @@ Colours, type sizes and spacing come from the Figma file's variables. The build 
 - `useReducer` for the game and `useState` for the settings (no state library, no Context)
 - Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties, container query units for the tile faces
 - The native `<dialog>` and native radio buttons
-- Vitest and Testing Library (51 tests: the rules, the shuffle, the stopwatch, the screen reader texts, and whole games played through the app)
+- Vitest and Testing Library (55 tests: the rules, the shuffle, the stopwatch, the screen reader texts, and whole games played through the app)
 - oxlint, Stylelint (standard config) and Prettier
 - Atkinson Hyperlegible, self-hosted through Fontsource
 - GitHub Actions to build and deploy to GitHub Pages
@@ -153,6 +153,7 @@ Two texts also differ: "Numbers of Players" became "Number of Players", as in th
 - **The site opens on a solo 4x4 board**, not the start screen. The brief allows both, and this one matches the design preview. The clock waits for the first tile, so nothing is lost by looking around.
 - **Restart is in the desktop result dialog for multiplayer games too.** Figma leaves it out there but shows it on tablet and phone.
 - **Two or three players** get cards of the same size, centred. The design only shows four.
+- **Esc closes the result** without starting a new game, so you can look at the finished board. Restart and New Game stay in the header, or in the menu on phones.
 - **Eighteen icons**: the ten in the design plus eight more, because a 6x6 grid has 18 pairs.
 
 ### What tripped me up
