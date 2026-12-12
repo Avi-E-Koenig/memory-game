@@ -1,0 +1,77 @@
+/* Design tokens (Figma variables) and page-wide base styles. */
+:root {
+  /* Colours from the Figma file */
+  --color-grey-50: #fcfcfc;
+  --color-grey-100: #f2f2f2;
+  --color-orange-300: #ffb84a;
+  --color-orange-400: #fda214;
+  --color-blue-100: #dfe7ec;
+  --color-blue-300: #bcced9;
+  --color-blue-350: #6395b8;
+  --color-blue-800: #304859;
+  --color-blue-950: #152938;
+
+  /* The design's label colour, #7191a5, is 2.67:1 on the cards; this darker tone is 4.63:1 */
+  --color-label: #4d697b;
+
+  --radius-pill: 999px;
+  --focus-ring: 3px solid var(--color-blue-950);
+  --font: 'Atkinson Hyperlegible', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-grey-50);
+  color: var(--color-blue-950);
+  font: 700 1rem / 1.25 var(--font);
+}
+
+h1,
+h2,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+button {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
