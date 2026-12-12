@@ -1,0 +1,46 @@
+/* White on orange is 1.98:1 in the design; navy is 7.36:1 (8.68:1 on hover). */
+.button {
+  min-height: 3rem;
+  padding: 0.25rem 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 1.125rem;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.button--primary {
+  background-color: var(--color-orange-400);
+  color: var(--color-blue-950);
+}
+
+.button--secondary {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-800);
+}
+
+@media (hover: hover) {
+  .button--primary:hover {
+    background-color: var(--color-orange-300);
+  }
+
+  /* The design's white text needs 3:1 at 20px bold (3.14:1) but 4.5:1 at 18px */
+  .button--secondary:hover {
+    background-color: var(--color-blue-350);
+    color: var(--color-blue-950);
+  }
+}
+
+@media (width >= 40em) {
+  .button {
+    min-height: 3.25rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (width >= 40em) and (hover: hover) {
+  .button--secondary:hover {
+    color: var(--color-grey-50);
+  }
+}
