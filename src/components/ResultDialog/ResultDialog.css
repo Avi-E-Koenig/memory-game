@@ -1,0 +1,108 @@
+.result {
+  padding-block: 0.25rem;
+  text-align: center;
+}
+
+.result__title {
+  font-size: 1.5rem;
+}
+
+.result__lead {
+  margin-top: 0.5rem;
+  color: var(--color-label);
+  font-size: 0.875rem;
+}
+
+.result__rows {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+
+.result__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.25rem 16px;
+  border-radius: 0.3125rem;
+  background-color: var(--color-blue-100);
+  color: var(--color-label);
+  font-size: 0.875rem;
+  text-align: start;
+}
+
+.result__value {
+  color: var(--color-blue-800);
+  font-size: 1.25rem;
+}
+
+.result__row--winner {
+  background-color: var(--color-blue-950);
+  color: var(--color-grey-50);
+}
+
+.result__row--winner .result__value {
+  color: inherit;
+}
+
+.result__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (width >= 40em) {
+  .result {
+    padding-block: 0;
+  }
+
+  .result--solo {
+    padding-block: 0.25rem;
+  }
+
+  .result__title {
+    font-size: 3rem;
+  }
+
+  .result__lead {
+    font-size: 1.125rem;
+  }
+
+  .result--solo .result__lead {
+    margin-top: 1rem;
+  }
+
+  .result__rows {
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .result--players .result__rows {
+    margin-top: 3.5rem;
+  }
+
+  .result__row {
+    min-height: 4.5rem;
+    padding: 0.5rem 2rem;
+    border-radius: 0.625rem;
+    font-size: 1.125rem;
+  }
+
+  .result__value {
+    font-size: 2rem;
+  }
+
+  .result__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 3.5rem;
+  }
+
+  .result--solo .result__actions {
+    margin-top: 2.5rem;
+  }
+}
