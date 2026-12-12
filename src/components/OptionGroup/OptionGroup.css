@@ -1,0 +1,83 @@
+.option-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option-group__legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--color-label);
+  font-size: 0.9375rem;
+}
+
+.option-group__options {
+  display: grid;
+  gap: 8px;
+}
+
+/* auto-fit: one row as in the design, more rows when large text needs the space */
+.option-group__options--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+
+.option-group__options--4 {
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+}
+
+/* White on light blue is 1.58:1 in the design; navy is 9.22:1. */
+.option-group__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-blue-300);
+  color: var(--color-blue-950);
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+@media (hover: hover) {
+  .option-group__option:hover {
+    background-color: var(--color-blue-350);
+  }
+}
+
+.option-group__option:has(:checked) {
+  background-color: var(--color-blue-800);
+  color: var(--color-grey-50);
+}
+
+/* Covers the pill instead of being hidden, so screen readers find it where it is on screen. */
+.option-group__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+@media (width >= 40em) {
+  .option-group__legend {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .option-group__options--2 {
+    gap: 2rem;
+  }
+
+  .option-group__options--4 {
+    gap: 1.5rem;
+  }
+
+  .option-group__option {
+    min-height: 3.25rem;
+    font-size: 1.625rem;
+  }
+}
