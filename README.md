@@ -48,7 +48,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/solutions/memory-game-in-react-ts-usereducer-keyboard-and-screen-reader-play--tuy0EWMZD)
 - Repository URL: [github.com/Avi-E-Koenig/memory-game](https://github.com/Avi-E-Koenig/memory-game)
 - Live Site URL: [avi-e-koenig.github.io/memory-game](https://avi-e-koenig.github.io/memory-game/)
 
