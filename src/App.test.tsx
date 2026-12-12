@@ -112,6 +112,53 @@ describe('multiplayer game', () => {
     ]);
   });
 
+  it.each([3, 4])('gives each of %i players a turn, then starts again', async (players) => {
+    render(<App />);
+    await startGame({ players: String(players) });
+    const cards = screen.getAllByRole('listitem');
+    expect(cards).toHaveLength(players);
+    for (let move = 0; move <= players; move++) {
+      const current = cards.filter((card) => card.textContent?.includes('Current turn'));
+      expect(current).toEqual([cards[move % players]]);
+      await play(0, 2); // always a miss
+    }
+  });
+
+  it.each([
+    {
+      players: 3,
+      misses: [0, 1, 3, 4], // moves, counted from 0: players 1 and 2 miss twice
+      title: 'Player 3 Wins!',
+      rows: ['Player 3 (Winner!) 4 Pairs', 'Player 1 2 Pairs', 'Player 2 2 Pairs'],
+    },
+    {
+      players: 4,
+      misses: [0, 1, 2, 6], // player 3 misses twice
+      title: 'Player 4 Wins!',
+      rows: [
+        'Player 4 (Winner!) 3 Pairs',
+        'Player 1 2 Pairs',
+        'Player 2 2 Pairs',
+        'Player 3 1 Pair',
+      ],
+    },
+  ])('ranks $players players', async ({ players, misses, title, rows }) => {
+    render(<App />);
+    await startGame({ players: String(players) });
+    let tile = 0;
+    for (let move = 0; tile < 16; move++) {
+      if (misses.includes(move)) {
+        await play(12, 14);
+      } else {
+        await play(tile, tile + 1);
+        tile += 2;
+      }
+    }
+    const dialog = screen.getByRole('dialog', { name: title });
+    const ranked = within(dialog).getAllByRole('listitem');
+    expect(ranked.map((row) => row.textContent)).toEqual(rows);
+  });
+
   it('calls a shared first place a tie', async () => {
     render(<App />);
     await startGame({ players: '2' });
