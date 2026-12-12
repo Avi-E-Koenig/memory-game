@@ -62,7 +62,7 @@ Colours, type sizes and spacing come from the Figma file's variables. The build 
 - `useReducer` for the game and `useState` for the settings (no state library, no Context)
 - Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties, container query units for the tile faces
 - The native `<dialog>` and native radio buttons
-- Vitest and Testing Library (55 tests: the rules, the shuffle, the stopwatch, the screen reader texts, and whole games played through the app)
+- Vitest and Testing Library (56 tests: the rules, the shuffle, the stopwatch, the screen reader texts, and whole games played through the app)
 - oxlint, Stylelint (standard config) and Prettier
 - Atkinson Hyperlegible, self-hosted through Fontsource
 - GitHub Actions to build and deploy to GitHub Pages

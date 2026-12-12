@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
@@ -75,6 +75,19 @@ describe('solo game', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(tiles()[0]).toHaveAccessibleName('Row 1, column 1, hidden');
     expect(screen.getByText('Time').nextElementSibling).toHaveTextContent('0:00');
+  });
+
+  it('closes the result on Esc and shows it again after the next game', async () => {
+    render(<App />);
+    await findAllPairs();
+    // Esc fires a cancel event on a modal dialog. jsdom has no modal dialogs, so fire it here.
+    fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(tiles()[0]).toHaveAccessibleName('Row 1, column 1, 1, found');
+
+    await user.click(button('Restart'));
+    await findAllPairs();
+    expect(screen.getByRole('dialog', { name: 'You did it!' })).toBeInTheDocument();
   });
 
   it('reads the result of a move in the live region', async () => {

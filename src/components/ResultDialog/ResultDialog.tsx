@@ -11,16 +11,17 @@ type Props = {
   elapsed: number;
   onRestart: () => void;
   onNewGame: () => void;
+  onClose: () => void;
 };
 
 /**
- * No onCancel: Esc may close the result so the players can look at the finished board. Restart and
- * New Game stay available in the header (on phones in the menu), and either one ends this dialog.
+ * Esc closes the result, so the players can look at the finished board. Restart and New Game stay
+ * available in the header (on phones in the menu).
  */
-export function ResultDialog({ scores, moves, elapsed, onRestart, onNewGame }: Props) {
+export function ResultDialog({ scores, moves, elapsed, onRestart, onNewGame, onClose }: Props) {
   const isSolo = scores.length === 1;
   return (
-    <Dialog labelledBy="result-title" describedBy="result-lead result-details">
+    <Dialog labelledBy="result-title" describedBy="result-lead result-details" onCancel={onClose}>
       <div className={`result result--${isSolo ? 'solo' : 'players'}`}>
         <h2 id="result-title" className="result__title">
           {isSolo ? 'You did it!' : winnerTitle(scores)}

@@ -25,6 +25,7 @@ export function GameScreen({ settings, onNewGame }: Props) {
     createGame({ deck: createDeck(gridSize), players }),
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isResultClosed, setIsResultClosed] = useState(false);
 
   const isSolo = players === 1;
   const isComplete = allFound(game);
@@ -42,6 +43,7 @@ export function GameScreen({ settings, onNewGame }: Props) {
     dispatch({ type: 'restart', deck: createDeck(gridSize) });
     stopwatch.reset();
     setIsMenuOpen(false);
+    setIsResultClosed(false);
   }
 
   return (
@@ -93,13 +95,14 @@ export function GameScreen({ settings, onNewGame }: Props) {
           onResume={() => setIsMenuOpen(false)}
         />
       )}
-      {isComplete && !settling && (
+      {isComplete && !settling && !isResultClosed && (
         <ResultDialog
           scores={game.scores}
           moves={game.moves}
           elapsed={stopwatch.elapsed}
           onRestart={restart}
           onNewGame={onNewGame}
+          onClose={() => setIsResultClosed(true)}
         />
       )}
     </div>
