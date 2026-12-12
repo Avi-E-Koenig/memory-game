@@ -1,0 +1,84 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 24px;
+}
+
+.game__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game__title {
+  font-size: 1.5rem;
+}
+
+.game__actions {
+  display: none;
+}
+
+.game__menu {
+  min-height: 2.5rem;
+  padding-inline: 1.1563rem;
+  font-size: 1rem;
+}
+
+/* The board sits in the middle of the space that is left; the stats stay at the bottom. */
+.game__main {
+  display: grid;
+  flex: 1;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.game__board {
+  margin-block: 1.5rem 2.9375rem;
+}
+
+@media (width >= 40em) {
+  .game {
+    padding: 2.3125rem 40px;
+  }
+
+  .game__title {
+    font-size: 2.5rem;
+  }
+
+  .game__actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .game__restart {
+    padding-inline: 1.7813rem;
+  }
+
+  .game__menu {
+    display: none;
+  }
+
+  .game__board {
+    margin-block: 2rem;
+  }
+}
+
+@media (width >= 70em) {
+  .game {
+    width: min(100%, 74.75rem);
+    margin-inline: auto;
+    padding-block: 4.1875rem 4.625rem;
+  }
+
+  .game__header {
+    padding-inline: 3px;
+  }
+
+  .game__board {
+    margin-bottom: 3.125rem;
+  }
+}
