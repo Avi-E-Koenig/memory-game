@@ -1,0 +1,48 @@
+.board {
+  /* Shrinks on short windows so the board and the stats fit without scrolling */
+  --fit-height: max(15rem, 100svh - 17rem);
+
+  display: grid;
+  gap: var(--gap);
+  width: min(100%, var(--board-size), var(--fit-height));
+  margin-inline: auto;
+}
+
+.board--4 {
+  --board-size: 34rem;
+  --gap: 12px;
+  --number-size: 55cqi;
+  --icon-size: 44cqi;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.board--6 {
+  --board-size: 35.75rem;
+  --gap: 8px;
+  --number-size: 51cqi;
+  --icon-size: 51cqi;
+
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-inline: 3px;
+}
+
+@media (width >= 40em) {
+  .board {
+    --fit-height: max(22rem, 100svh - 22rem);
+  }
+
+  .board--4 {
+    --gap: 1.5rem;
+    --number-size: 47.5cqi;
+    --icon-size: 47.5cqi;
+  }
+
+  .board--6 {
+    --gap: 1rem;
+    --number-size: 53.7cqi;
+    --icon-size: 48.8cqi;
+
+    padding-inline: 0;
+  }
+}
