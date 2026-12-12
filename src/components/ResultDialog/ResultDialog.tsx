@@ -13,6 +13,10 @@ type Props = {
   onNewGame: () => void;
 };
 
+/**
+ * No onCancel: Esc may close the result so the players can look at the finished board. Restart and
+ * New Game stay available in the header (on phones in the menu), and either one ends this dialog.
+ */
 export function ResultDialog({ scores, moves, elapsed, onRestart, onNewGame }: Props) {
   const isSolo = scores.length === 1;
   return (
