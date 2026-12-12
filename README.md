@@ -1,22 +1,38 @@
-# Frontend Mentor - Memory game
+# Frontend Mentor - Memory game solution
 
-![Design preview for the Memory game coding challenge](./preview.jpg)
+This is a solution to the [Memory game challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/memory-game-vse4WFPvM). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [State: one reducer, no Context](#state-one-reducer-no-context)
+  - [How a move works](#how-a-move-works)
+  - [How the CSS is organised](#how-the-css-is-organised)
+  - [Keyboard and screen reader behaviour](#keyboard-and-screen-reader-behaviour)
+  - [Where I changed the design](#where-i-changed-the-design)
+  - [Decisions the brief left open](#decisions-the-brief-left-open)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+A memory game: flip two tiles at a time and find all the pairs, alone against the clock or with up to four players taking turns. Built in React as the fifth project of Frontend Mentor's JavaScript frameworks and libraries path. The rules are a pure, tested reducer; the components only render it.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this Memory game and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the game depending on their device's screen size
 - See hover states for all interactive elements on the page
@@ -24,90 +40,171 @@ Your users should be able to:
 - Set the theme to use numbers or icons within the tiles
 - Choose to play on either a 6x6 or 4x4 grid
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![A four-player game at 1440px: a 6x6 grid of round tiles where found pairs are light blue with navy icons, the two hearts just flipped are orange, and the rest are dark; below it four score cards, with Player 2's card in orange marked "Current turn"](./screenshots/desktop.jpg)
 
-### Expected behaviour
+<img src="./screenshots/mobile.jpg" alt="The result of a solo game on a 375px phone: a dialog titled 'You did it!' with 0:13 elapsed, 16 moves taken, and the Restart and Setup New Game buttons" width="375">
 
-- You can choose to make the default screen either the Start Game screen or the solo player 4x4 grid. Note that we're using the solo player 4x4 grid for the design screenshot, so if you choose the Start Game screen, it won't match up in the design comparison slider. This isn't a big deal, but is something worth considering.
-- In a solo game, track the time elapsed since first clicking on a tile and the total number of moves made. A move counts as two tiles being selected as a potential match. Once all pairs have been found, stop the timer and show the end of game modal with the stats.
-- In a multiplayer game, track the total number of pairs each player has found. If a player finds a pair, increment their score by one. The current turn switches to the next player after the current player has made a move to find a potential match.
-- Clicking "Restart" will restart the game with the current settings
-- Clicking "New Game" will go to the Start Game screen where the player can choose their settings
-- The icons in the design are from [Font Awesome](https://fontawesome.com/). Please choose whatever icons you prefer. You could even use a different icon library, if you like.
+### Links
 
-## Where to find everything
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/memory-game](https://github.com/Avi-E-Koenig/memory-game)
+- Live Site URL: [avi-e-koenig.github.io/memory-game](https://avi-e-koenig.github.io/memory-game/)
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+## My process
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+Colours, type sizes and spacing come from the Figma file's variables. The build was pixel-compared with the Figma frames at 375px, 768px and 1440px.
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project.
+### Built with
 
-## Using AI coding assistants
+- React 19 and TypeScript (strict), built with Vite
+- `useReducer` for the game and `useState` for the settings (no state library, no Context)
+- Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties, container query units for the tile faces
+- The native `<dialog>` and native radio buttons
+- Vitest and Testing Library (51 tests: the rules, the shuffle, the stopwatch, the screen reader texts, and whole games played through the app)
+- oxlint, Stylelint (standard config) and Prettier
+- Atkinson Hyperlegible, self-hosted through Fontsource
+- GitHub Actions to build and deploy to GitHub Pages
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```bash
+npm ci
+npm run dev      # Vite dev server
+npm test         # Vitest
+npm run build    # tsc -b, then vite build into dist/
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### Component breakdown
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```text
+App                       settings and current screen; moves the focus along with the screen
+├─ GameScreen             owns the reducer, the stopwatch and the live region
+│  ├─ Board               grid of tiles, arrow keys
+│  │  └─ Tile             one button: hidden, up or found
+│  │     └─ PairFace      a number or an icon
+│  ├─ SoloStats           time and moves
+│  ├─ PlayerStats         one card per player, current turn
+│  ├─ MenuDialog          phones: Restart, New Game, Resume Game
+│  └─ ResultDialog        solo stats or the player ranking
+└─ StartScreen            the settings form
+   └─ OptionGroup ×3      a fieldset of radio pills
 
-## Building your project
+Shared: Button, Dialog
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+The logic lives outside the components:
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- [`src/game/deck.ts`](./src/game/deck.ts): the shuffled pairs
+- [`src/game/state.ts`](./src/game/state.ts): the rules as a reducer, and everything derived from its state
+- [`src/game/announce.ts`](./src/game/announce.ts): the screen reader texts
+- [`src/hooks/useStopwatch.ts`](./src/hooks/useStopwatch.ts): the elapsed time
 
-## Deploying your project
+### State: one reducer, no Context
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+Flipping the second tile can change the tiles, the score, the number of moves and the turn at once. With separate `useState` calls those updates could get out of step, so a game is one object and one reducer with three actions: `flip`, `settle` and `restart`.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **Nothing derived is stored.** Whether a tile is hidden, up or found, whether the game is over and the ranking are all computed from the deck, the flipped tiles and the pairs found.
+- **The reducer stays pure.** Shuffling is random, so `restart` receives the new deck in the action instead of creating it. React calls reducers twice in Strict Mode, and a shuffle inside would give two different boards.
+- **Props are enough.** The state goes down two levels, to `Board` and then `Tile`. Context would add indirection without removing anything.
+- **Settings are separate.** `App` keeps the theme, players and grid size, because they outlive a game. `StartScreen` edits a draft and hands it over when you press Start Game.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### How a move works
 
-## Create a custom `README.md`
+1. The first `flip` shows a tile. In a solo game this also starts the clock.
+2. The second `flip` counts the move and scores a match. Both tiles stay orange, and further clicks are ignored.
+3. After a short pause (0.6s for a match, 1s for a miss) `settle` turns a miss back and passes the turn. As the brief asks, the turn passes after a match too.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+The clock stops with the last pair, not when the result opens, and it pauses while the phone menu covers the board.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### How the CSS is organised
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- [`src/styles/global.css`](./src/styles/global.css): design tokens, a small reset, the focus ring, `.visually-hidden` and reduced motion.
+- Each component imports its own stylesheet, named with BEM after the component (`.tile--found`, `.stats__card--current`, `.result__row--winner`).
+- Mobile first, with two breakpoints: 40em for Figma's tablet layout and 70em for the desktop score cards.
+- **Tiles have no fixed size.** They share the board's width, and the numbers and icons are sized in `cqi`, a share of the tile, so the faces follow the tile on every screen.
+- **The board also looks at the window's height** (`min()` with `100svh`), so a 6x6 game fits a 1440x900 laptop without scrolling.
 
-## Submitting your solution
+### Keyboard and screen reader behaviour
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- **Every tile is a button** with its position and state as its name: "Row 2, column 3, hidden", then "Row 2, column 3, anchor", then "…, anchor, found".
+- **Tab reaches every tile that is still in play**, and found ones are skipped. The arrow keys move around the grid as an extra; nobody has to know about them.
+- **A live region reads each move**: "anchor." and then "flask. No match. Player 2's turn." The message doesn't change when the tiles turn back, so it is read once.
+- **Found tiles are `aria-disabled`, not `disabled`.** A disabled button loses the keyboard focus, and it would be the tile you just pressed.
+- **The focus moves with the screen**: to the first tile when a game starts, and to the chosen theme on the start screen. The dialogs return it to where it was.
+- **Colour is never the only sign**: the current player also has a pointer and the text "Current turn", which phones keep for screen readers.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### Where I changed the design
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+Much of the design's text is hard to read against its background. I kept all the backgrounds and darkened the text until it passes WCAG 1.4.3 (AA):
 
-## Sharing your solution
+| Text                                               | Design                        | Changed to                       |
+| -------------------------------------------------- | ----------------------------- | -------------------------------- |
+| Numbers and icons on found tiles, unselected pills | white on light blue, 1.58:1   | navy `#152938`, 9.22:1           |
+| Orange tiles, orange buttons, the active player    | white on orange, 1.98:1       | navy `#152938`, 7.36:1           |
+| Labels such as "Time" and "Player 1"               | `#7191a5`, 2.67:1 to 3.25:1   | `#4d697b`, 4.63:1 to 5.65:1      |
+| Hovered New Game button on phone-sized screens     | white on blue at 18px, 3.14:1 | navy, 4.64:1 (white from tablet) |
 
-There are multiple places you can share your solution:
+Two texts also differ: "Numbers of Players" became "Number of Players", as in the starter HTML, and a single pair reads "1 Pair" instead of "1 Pairs".
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Decisions the brief left open
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+- **The site opens on a solo 4x4 board**, not the start screen. The brief allows both, and this one matches the design preview. The clock waits for the first tile, so nothing is lost by looking around.
+- **Restart is in the desktop result dialog for multiplayer games too.** Figma leaves it out there but shows it on tablet and phone.
+- **Two or three players** get cards of the same size, centred. The design only shows four.
+- **Eighteen icons**: the ten in the design plus eight more, because a 6x6 grid has 18 pairs.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### What tripped me up
 
-## Got feedback for us?
+**The radio buttons were invisible to one screen reader's reading commands.** I had hidden the inputs in the usual 1px box and styled the labels. With a keyboard they worked, but Orca skipped them when reading line by line, because it goes by what is on the screen. Now each input has `appearance: none` and covers its whole pill, which looks the same.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+**Each move was read twice.** The live region said "Row 1, column 2: 6", right after the pressed tile had announced its own new name. The region now only adds what the tile can't say: the value, the result and whose turn it is.
 
-**Have fun building!** 🚀
+**Large text pushed the result dialog sideways.** Its padding was in `rem`, so at 200% text size on a 320px phone the margins grew as well and left no room for the text. The side padding is now in `px` and the rows wrap.
+
+### What I learned
+
+**Keeping a move open makes the rest simple.** My reducer never hides a tile by itself: it waits for a `settle` action. The delay is then one small effect in the component, and every rule can be tested without timers:
+
+```ts
+case 'settle':
+  if (!isSettling(state)) return state;
+  // The turn passes after every move, match or not (the brief's rule).
+  return { ...state, faceUp: [], turn: nextPlayer(state) };
+```
+
+**A random source as a parameter makes a shuffle testable.** `createDeck(gridSize, random = Math.random)` needs no mocking in its own tests, and the app tests pin `Math.random` once to play whole games on a known board.
+
+**The effect type matters for `<dialog>`.** Calling `close()` in the cleanup of `useLayoutEffect` runs while the dialog is still in the page, so the browser can return the focus. A `useEffect` cleanup runs after React has removed it.
+
+### Checks
+
+- Pixel comparison with the Figma frames: layout within about 1px at all three widths. What differs is the darkened text and the contents of the board.
+- axe-core (WCAG 2.2 A/AA): no violations on the board, with tiles flipped, on the start screen, or with the menu and the solo result open.
+- Whole games with the keyboard alone in Chromium, Firefox and WebKit.
+- A scripted run with the Orca screen reader: flipping tiles, the result of a move, the turn, restarting and the start screen.
+- Widths from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text size: no overflow.
+- Lighthouse on the production build: 100 in performance, accessibility and best practices on mobile and desktop, with no layout shift.
+
+### Continued development
+
+- Keep a best time and lowest number of moves per grid size in `localStorage`.
+- Let players enter their names, so "Player 3 Wins!" becomes personal.
+- Save a running game, so a reload doesn't lose it.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose the first screen, darkening the text to AA while keeping the backgrounds, the reducer with props instead of Context, and the host. Claude read the values from the Figma file and drafted the components, styles, tests and this README.
+- Scripted checks compared the screens with the Figma frames, ran axe-core, swept screen sizes, zoom and text size, played games in three browser engines and ran the Orca screen reader.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
+
+## Acknowledgments
+
+The icons are from [Font Awesome Free](https://fontawesome.com/license/free) 5.15.4, licensed under CC BY 4.0.
