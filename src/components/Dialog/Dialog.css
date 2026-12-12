@@ -1,0 +1,21 @@
+.dialog {
+  width: min(100% - 48px, 40.875rem);
+  max-height: calc(100% - 32px);
+  padding: 24px; /* px, so larger text doesn't also widen the margins */
+  overflow: auto;
+  border: 0;
+  border-radius: 0.625rem;
+  background-color: var(--color-grey-100);
+  color: var(--color-blue-950);
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 50%);
+}
+
+@media (width >= 40em) {
+  .dialog {
+    padding: 3.4375rem;
+    border-radius: 1.25rem;
+  }
+}
