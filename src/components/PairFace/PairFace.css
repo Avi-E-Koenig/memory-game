@@ -1,0 +1,18 @@
+/* Sized in cqi, a share of the tile's width, so faces scale with tiles on every screen. */
+.pair-face {
+  font-size: var(--number-size);
+  animation: reveal 150ms ease-out;
+}
+
+.pair-face--icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: currentcolor;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
