@@ -1,0 +1,50 @@
+.start {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3rem;
+  min-height: 100svh;
+  padding: 24px;
+  background-color: var(--color-blue-950);
+}
+
+.start__title {
+  color: var(--color-grey-50);
+  font-size: 2rem;
+}
+
+.start__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: min(100%, 40.875rem);
+  padding: 24.5px;
+  border-radius: 0.625rem;
+  background-color: var(--color-grey-50);
+}
+
+.start__button {
+  margin-top: 1rem;
+}
+
+@media (width >= 40em) {
+  .start {
+    gap: 5rem;
+  }
+
+  .start__title {
+    font-size: 2.5rem;
+  }
+
+  .start__form {
+    gap: 2rem;
+    padding: 3.5625rem 3.4063rem;
+    border-radius: 1.25rem;
+  }
+
+  .start__button {
+    margin-top: 0;
+    min-height: 4.375rem;
+    font-size: 2rem;
+  }
+}
